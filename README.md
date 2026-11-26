@@ -1,75 +1,48 @@
-# React + TypeScript + Vite
+# Task Manager App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A task manager with a React frontend and an Express.js backend using in-memory storage.
 
-Currently, two official plugins are available:
+## Tech Stack
+- Frontend: React (Vite), plain CSS
+- Backend: Node.js, Express.js, cors
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Backend Setup
+1. cd backend
+2. npm install
+3. npm run start (runs on http://localhost:4000)
 
-## React Compiler
+## Frontend Setup
+1. cd frontend
+2. npm install
+3. npm run dev (runs on http://localhost:5173)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Start the backend first, then the frontend. The frontend calls the API at http://localhost:4000/api by default. To change it, set VITE_API_URL in a .env file inside frontend/.
 
-## Expanding the ESLint configuration
+## API Documentation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Base URL: http://localhost:4000/api
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Task model:
+{ id: number, title: string, description: string, completed: boolean, createdAt: Date, priority: 'low' | 'medium' | 'high' }
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Successful responses wrap the result in a data field.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Method | Endpoint | Description | Success |
+|---|---|---|---|
+| GET | /tasks | Get all tasks (returns data and count) | 200 |
+| POST | /tasks | Create a task (title required; priority defaults to medium) | 201 |
+| PUT | /tasks/:id | Update a task (fields you send are updated) | 200 |
+| DELETE | /tasks/:id | Delete a task | 200 |
+| PATCH | /tasks/:id/toggle | Toggle completed status | 200 |
 
-```
+Error responses: 400 for validation errors or an invalid id, 404 when a task or route is not found, 500 for unexpected server errors. Body shape: { error: string, details?: string[] }.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Assumptions and Design Decisions
+- [Used Vite instead of Create React App because CRA is deprecated, so source files use .jsx]
+- [Task ids come from an incrementing counter so deleted ids are never reused]
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Time Spent
+- Backend: 100min
+- Frontend core: 90min
+- Styling:  30min
+- Testing and debugging: 20min

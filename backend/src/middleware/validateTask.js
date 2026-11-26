@@ -13,7 +13,7 @@ function parseTaskId(req, res, next) {
 
 function validateTaskPayload(body, { isPartial = false } = {}) {
     const errors = [];
-    const {title, desctiption, completed, priority} = body ?? {}
+    const { title, description, completed, priority } = body ?? {};
 
     if (!isPartial || title !== undefined) {
         if (typeof title !== 'string' || title.trim().length === 0) {
@@ -21,8 +21,8 @@ function validateTaskPayload(body, { isPartial = false } = {}) {
         }
     }
     
-    if (!isPartial || desctiption !== undefined) {
-        if (typeof desctiption !== 'string') {
+    if (!isPartial || description !== undefined) {
+        if (typeof description !== 'string') {
             errors.push('description must be a string')
         }
     }
@@ -34,7 +34,7 @@ function validateTaskPayload(body, { isPartial = false } = {}) {
     }
 
     if (!isPartial || priority !== undefined) {
-        if (typeof title !== 'string' || !VALID_PRIORITIES.incules(priority)) {
+        if (typeof title !== 'string' || !VALID_PRIORITIES.includes(priority)) {
             errors.push(`priority must be one of: ${VALID_PRIORITIES.join(', ')}`)
         }
     }
@@ -51,6 +51,8 @@ function validateCreateTask(req, res, next) {
     }
 
     const errors = validateTaskPayload(normalizedInput, { isPartial: false })
+    console.log('Normalized input:', normalizedInput);
+    console.log('Validation errors:', errors);
 
     if(errors.length > 0) {
         return res.status(400).json({

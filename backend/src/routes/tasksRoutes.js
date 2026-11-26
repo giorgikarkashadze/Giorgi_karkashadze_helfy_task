@@ -16,10 +16,10 @@ const {
 
 const router = express.Router()
 
-router.get('/', getTasks)
-router.post('/', validateCreateTask, createTask)
-router.put('/', parseTaskId, validateUpdateTask, updateTask)
-router.patch('/', parseTaskId, toggleTask)
-router.delete('/', parseTaskId, deleteTask)
+router.get('/', getTasks);
+router.post('/', validateCreateTask, createTask);
+router.put('/:id', parseTaskId, validateUpdateTask, updateTask);
+router.patch('/:id/toggle', parseTaskId, toggleTask);
+router.delete('/:id', parseTaskId, deleteTask);
 
 module.exports = router;

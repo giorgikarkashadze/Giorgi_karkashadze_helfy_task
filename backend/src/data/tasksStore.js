@@ -28,7 +28,13 @@ function getAllTasks() {
     return tasks;
 }
 
-function setTask(updatedTasks) {
-    task = updatedTasks
+function setTasks(updatedTasks) {
+    tasks = updatedTasks
 }
 
+module.exports = {
+    getAllTasks,
+    getNextId,
+    setTasks,
+    VALID_PRIORITIES
+};
